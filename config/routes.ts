@@ -1,4 +1,4 @@
-﻿export default [
+export default [
 	{
 		path: '/user',
 		layout: false,
@@ -15,66 +15,44 @@
 			},
 		],
 	},
-
-	///////////////////////////////////
-	// DEFAULT MENU
 	{
-		path: '/dashboard',
-		name: 'Dashboard',
-		component: './TrangChu',
+		path: '/home',
+		name: 'Trang chủ',
+		component: './Blog/Home',
 		icon: 'HomeOutlined',
 	},
 	{
-		path: '/gioi-thieu',
-		name: 'About',
-		component: './TienIch/GioiThieu',
+		path: '/post/:id',
+		name: 'Chi tiết bài viết',
+		component: './Blog/PostDetail',
 		hideInMenu: true,
 	},
 	{
-		path: '/random-user',
-		name: 'RandomUser',
-		component: './RandomUser',
-		icon: 'ArrowsAltOutlined',
+		path: '/about',
+		name: 'Giới thiệu',
+		component: './Blog/About',
+		icon: 'UserOutlined',
 	},
-
-	// DANH MUC HE THONG
-	// {
-	// 	name: 'DanhMuc',
-	// 	path: '/danh-muc',
-	// 	icon: 'copy',
-	// 	routes: [
-	// 		{
-	// 			name: 'ChucVu',
-	// 			path: 'chuc-vu',
-	// 			component: './DanhMuc/ChucVu',
-	// 		},
-	// 	],
-	// },
-
 	{
-		path: '/notification',
+		name: 'Quản lý Blog',
+		path: '/admin',
+		icon: 'SettingOutlined',
 		routes: [
 			{
-				path: './subscribe',
-				exact: true,
-				component: './ThongBao/Subscribe',
+				name: 'Quản lý Bài viết',
+				path: 'posts',
+				component: './Blog/Admin/PostManagement',
 			},
 			{
-				path: './check',
-				exact: true,
-				component: './ThongBao/Check',
-			},
-			{
-				path: './',
-				exact: true,
-				component: './ThongBao/NotifOneSignal',
+				name: 'Quản lý Thẻ',
+				path: 'tags',
+				component: './Blog/Admin/TagManagement',
 			},
 		],
-		layout: false,
-		hideInMenu: true,
 	},
 	{
 		path: '/',
+		redirect: '/home',
 	},
 	{
 		path: '/403',
